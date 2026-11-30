@@ -27,7 +27,7 @@ async function getProyectos(): Promise<LandingProyecto[]> {
   let raw: Raw[] = [];
   try {
     raw = await sanityClient.fetch(
-      `*[_type == "proyecto" && count((type)[@ in $tipos]) > 0 && defined(coverImage)] | order(order asc) [0...8] {
+      `*[_type == "proyecto" && oculto != true && count((type)[@ in $tipos]) > 0 && defined(coverImage)] | order(order asc) [0...8] {
         name, slug, coverImage, location, type
       }`,
       { tipos: TIPOS }

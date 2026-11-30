@@ -30,7 +30,7 @@ export type SanityProyecto = {
 
 export async function getAllProyectos(): Promise<SanityProyecto[]> {
   return sanityClient.fetch(
-    `*[_type == "proyecto"] | order(order asc) {
+    `*[_type == "proyecto" && oculto != true] | order(order asc) {
       _id, name, slug, order, coverImage, description, location, year, type, featured
     }`
   );
@@ -38,7 +38,7 @@ export async function getAllProyectos(): Promise<SanityProyecto[]> {
 
 export async function getProyectosByType(type: string): Promise<SanityProyecto[]> {
   return sanityClient.fetch(
-    `*[_type == "proyecto" && $type in type] | order(order asc) {
+    `*[_type == "proyecto" && oculto != true && $type in type] | order(order asc) {
       _id, name, slug, order, coverImage, type
     }`,
     { type }

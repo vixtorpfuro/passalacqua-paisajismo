@@ -8,8 +8,7 @@ export const revalidate = 60;
 
 // Slugs que aparecen en el carrusel destacado (en orden)
 const FEATURED_SLUGS = [
-  "jardin-via-roja",
-  "restaurante-margo",
+  "jardin-gc",
   "los-vilos",
   "falabella",
 ];

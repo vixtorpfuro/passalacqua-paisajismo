@@ -63,6 +63,13 @@ export const proyectoType = defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'oculto',
+      title: 'Ocultar en la web',
+      type: 'boolean',
+      description: 'Si está activo, el proyecto no aparece en la grilla ni en las categorías',
+      initialValue: false,
+    }),
+    defineField({
       name: 'type',
       title: 'Tipo',
       type: 'array',
