@@ -41,7 +41,7 @@ export default function Header() {
             </Link>
           ))}
           <Link href="/conecta" style={{ fontSize: "11px", letterSpacing: "0.15em", fontWeight: "700", textDecoration: "none", color: "#c8873a" }}>
-            CONECTA
+            COTIZA
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
             <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" style={{ width: "30px", height: "30px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "4px", backgroundColor: "#2b2520", color: "#f2ede8", textDecoration: "none" }}>
@@ -57,10 +57,10 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Mobile: CONECTA + hamburger */}
+        {/* Mobile: COTIZA + hamburger */}
         <div style={{ alignItems: "center", gap: "16px" }} className="show-mobile-flex">
-          <Link href="/conecta" style={{ fontSize: "11px", letterSpacing: "0.15em", fontWeight: "700", textDecoration: "none", color: "#c8873a" }}>
-            CONECTA
+          <Link href="/conecta" style={{ fontSize: "11px", letterSpacing: "0.15em", fontWeight: "700", textDecoration: "none", color: "#f2ede8", backgroundColor: "#c8873a", padding: "8px 16px", borderRadius: "2px" }}>
+            COTIZA
           </Link>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
@@ -78,7 +78,7 @@ export default function Header() {
       {menuOpen && (
         <div style={{ backgroundColor: "#f2ede8", borderTop: "1px solid rgba(43,37,32,0.12)", padding: "24px" }} className="show-mobile-block">
           <nav style={{ display: "flex", flexDirection: "column", gap: "0" }}>
-            {[...navLinks, { href: "/conecta", label: "CONECTA" }].map((link) => (
+            {[...navLinks, { href: "/conecta", label: "COTIZA" }].map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)} style={{
                 fontSize: "13px", letterSpacing: "0.15em", fontWeight: link.href === "/conecta" ? "700" : "500",
                 textDecoration: "none",
