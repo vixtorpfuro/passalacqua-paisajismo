@@ -36,14 +36,28 @@ export default function ConectaPage() {
     e.preventDefault();
     if (!nombre || !mail) return;
     try {
-      await fetch("/api/contacto", {
+      await fetch("https://formsubmit.co/ajax/vpellegrini@furo.company", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, mail, telefono, comuna, superficie }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `Nueva solicitud de cotización · ${nombre}`,
+          _cc: "oficina@passalacquapaisajismo.cl",
+          _replyto: mail,
+          _template: "table",
+          _captcha: "false",
+          Nombre: nombre,
+          Mail: mail,
+          Teléfono: telefono || "—",
+          Comuna: comuna || "—",
+          "Superficie (m²)": superficie || "—",
+          Origen: typeof window !== "undefined" ? (new URLSearchParams(window.location.search).get("utm_source") ? `${new URLSearchParams(window.location.search).get("utm_source")} · ${new URLSearchParams(window.location.search).get("utm_content") || ""}` : "web") : "web",
+          Fecha: new Date().toLocaleString("es-CL", { timeZone: "America/Santiago" }),
+        }),
       });
     } catch {
-      // silent
+      // si falla el envío, igual queda el botón de WhatsApp
     }
+    try { (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead", { content_name: "cotizacion" }); } catch {}
     setEnviado(true);
   };
 

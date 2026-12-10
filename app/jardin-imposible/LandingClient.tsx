@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import Script from "next/script";
 import { useState } from "react";
 
 export type LandingProyecto = {
@@ -17,8 +16,6 @@ const WHATSAPP = "56995389616";
 const EMAIL = "oficina@passalacquapaisajismo.cl";
 // Copia de cada solicitud del formulario (FormSubmit; la primera vez pide activar desde el correo)
 const COPIA = "vpellegrini@furo.company";
-// Píxel de Meta: se activa cuando NEXT_PUBLIC_META_PIXEL_ID está definido en Vercel
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1652165873040981";
 
 declare global {
   interface Window { fbq?: (...args: unknown[]) => void }
@@ -110,11 +107,6 @@ export default function LandingClient({ proyectos }: { proyectos: LandingProyect
 
   return (
     <div style={{ backgroundColor: CREAM, color: DARK, minHeight: "100vh", paddingBottom: 84 }}>
-      {PIXEL_ID && (
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
-        </Script>
-      )}
       {/* Logo */}
       <header style={{ display: "flex", justifyContent: "center", padding: "18px 20px", borderBottom: "1px solid rgba(43,37,32,0.12)" }}>
         <Link href="/" aria-label="Passalacqua Paisajismo">
