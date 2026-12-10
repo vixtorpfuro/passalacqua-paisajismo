@@ -66,13 +66,18 @@ export default function LandingClient({ proyectos }: { proyectos: LandingProyect
   const origen = params.get("utm_source") ? `${params.get("utm_source")} · ${utm || "sin anuncio"}` : "web";
   const seg = SEGMENTOS.find((s) => s.id === utm) ?? null;
 
+  // Campañas de cotización: utm_campaign con "cotiza" cambia los textos de reunión a cotización
+  const cotiza = (params.get("utm_campaign") || "").toLowerCase().includes("cotiza");
+  const pedido = cotiza ? "me gustaría cotizar el paisajismo de un proyecto" : "me gustaría agendar una reunión";
+  const ctaTxt = cotiza ? "SOLICITAR COTIZACIÓN" : "AGENDAR REUNIÓN";
+
   const [nombre, setNombre] = useState("");
   const [empresa, setEmpresa] = useState("");
   const [tipo, setTipo] = useState(seg?.tipo ?? "");
   const [proyecto, setProyecto] = useState("");
 
   const mensaje = [
-    "Hola, vi la campaña Jardín imposible y me gustaría agendar una reunión.",
+    `Hola, vi la campaña Jardín imposible y ${pedido}.`,
     nombre && `Nombre: ${nombre}`,
     empresa && `Empresa: ${empresa}`,
     tipo && `Tipo: ${tipo}`,
@@ -82,7 +87,7 @@ export default function LandingClient({ proyectos }: { proyectos: LandingProyect
     .filter(Boolean)
     .join("\n");
 
-  const waQuick = waLink(`Hola, vi la campaña Jardín imposible y me gustaría agendar una reunión.\nRef: ${origen}`);
+  const waQuick = waLink(`Hola, vi la campaña Jardín imposible y ${pedido}.\nRef: ${origen}`);
 
   function enviarCopia() {
     try {
@@ -139,7 +144,7 @@ export default function LandingClient({ proyectos }: { proyectos: LandingProyect
                 : "Diseñamos el paisaje de proyectos inmobiliarios, constructoras y oficinas de arquitectura, desde la estrategia hasta la mantención."}
             </p>
             <div style={{ display: "grid", gap: 10 }}>
-              <a href="#agenda" style={btnPrimary}>AGENDAR UNA REUNIÓN →</a>
+              <a href="#agenda" style={btnPrimary}>{cotiza ? "SOLICITAR COTIZACIÓN →" : "AGENDAR UNA REUNIÓN →"}</a>
               <a href="#proyectos" style={btnSecondary}>VER PROYECTOS</a>
             </div>
           </div>
@@ -221,12 +226,12 @@ export default function LandingClient({ proyectos }: { proyectos: LandingProyect
         {/* Agenda */}
         <section id="agenda" style={{ padding: "44px 22px 32px", scrollMarginTop: 12 }}>
           <div style={{ backgroundColor: GREEN, color: CREAM, padding: "28px 20px" }}>
-            <div style={{ ...eyebrow, color: "#e39a68" }}>AGENDA UNA REUNIÓN</div>
+            <div style={{ ...eyebrow, color: "#e39a68" }}>{cotiza ? "COTIZA TU PROYECTO" : "AGENDA UNA REUNIÓN"}</div>
             <h2 style={{ ...h2, color: CREAM, marginBottom: 8 }}>
               Conversemos sobre <strong style={{ fontWeight: 700 }}>tu proyecto</strong>
             </h2>
             <p style={{ fontSize: 14, lineHeight: 1.6, opacity: 0.8, marginBottom: 22 }}>
-              Completa tus datos y te escribimos por WhatsApp para coordinar.
+              {cotiza ? "Cuéntanos del proyecto y te enviamos una propuesta. Respondemos por WhatsApp." : "Completa tus datos y te escribimos por WhatsApp para coordinar."}
             </p>
             <form
               onSubmit={(e) => {
@@ -281,7 +286,7 @@ export default function LandingClient({ proyectos }: { proyectos: LandingProyect
         }}
       >
         <a href="#proyectos" style={{ ...btnSecondary, padding: "13px 8px" }}>VER PROYECTOS</a>
-        <a href={waQuick} onClick={() => track("Contact", { content_name: utm || "web" })} target="_blank" rel="noopener noreferrer" style={{ ...btnPrimary, padding: "13px 8px" }}>AGENDAR REUNIÓN</a>
+        <a href={waQuick} onClick={() => track("Contact", { content_name: utm || "web" })} target="_blank" rel="noopener noreferrer" style={{ ...btnPrimary, padding: "13px 8px" }}>{ctaTxt}</a>
       </div>
     </div>
   );
