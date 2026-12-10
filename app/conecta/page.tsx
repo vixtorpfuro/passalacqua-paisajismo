@@ -35,6 +35,8 @@ export default function ConectaPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!nombre || !mail) return;
+    // WhatsApp asegura que la solicitud llegue aunque falle el envío por correo
+    try { window.open(waUrl(nombre, mail, telefono, comuna, superficie), "_blank"); } catch {}
     try {
       await fetch("https://formsubmit.co/ajax/vpellegrini@furo.company", {
         method: "POST",
