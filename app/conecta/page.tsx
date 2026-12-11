@@ -19,9 +19,8 @@ function waUrl(nombre: string, mail: string, telefono: string, comuna: string, s
 }
 
 const hermanas = [
-  { src: "/home/portrait-01.jpg", name: "Sofía Passalacqua" },
-  { src: "/home/portrait-02.jpg", name: "María José Passalacqua" },
-  { src: "/home/portrait-03.jpg", name: "Valentina Passalacqua" },
+  { src: "/nosotras/pia.jpg", name: "Pía Passalacqua", pos: "38% 38%" },
+  { src: "/nosotras/josefina.jpg", name: "Josefina Passalacqua", pos: "40% 22%" },
 ];
 
 export default function ConectaPage() {
@@ -96,7 +95,7 @@ export default function ConectaPage() {
                     alt={h.name}
                     width={80}
                     height={80}
-                    style={{ objectFit: "cover", width: "100%", height: "100%" }}
+                    style={{ objectFit: "cover", objectPosition: h.pos, width: "100%", height: "100%" }}
                   />
                 </div>
                 <div style={{ fontSize: "10px", color: "rgba(43,37,32,0.6)", letterSpacing: "0.05em", textAlign: "center", maxWidth: "80px", lineHeight: 1.3 }}>
