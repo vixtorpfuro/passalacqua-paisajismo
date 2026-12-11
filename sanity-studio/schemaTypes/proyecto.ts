@@ -46,6 +46,12 @@ export const proyectoType = defineType({
       rows: 4,
     }),
     defineField({
+      name: 'cliente',
+      title: 'Inmobiliaria / cliente',
+      type: 'string',
+      description: 'Se muestra bajo el nombre del proyecto (ej. Inmobiliaria Paz)',
+    }),
+    defineField({
       name: 'location',
       title: 'Ubicación',
       type: 'string',

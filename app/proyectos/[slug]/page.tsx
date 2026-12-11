@@ -36,6 +36,7 @@ export default async function ProyectoPage({
         name={proyecto.name}
         type={proyecto.type}
         location={proyecto.location}
+        cliente={proyecto.cliente}
         year={proyecto.year}
         description={proyecto.description}
         images={images}

@@ -11,13 +11,14 @@ type Props = {
   name: string;
   type?: string[];
   location?: string;
+  cliente?: string;
   year?: string;
   description?: string;
   images: ImageItem[];
   backUrl: string;
 };
 
-export default function ProyectoContent({ name, type, location, year, description, images, backUrl }: Props) {
+export default function ProyectoContent({ name, type, location, cliente, year, description, images, backUrl }: Props) {
   const [infoOpen, setInfoOpen] = useState(false);
 
   type Group =
@@ -72,6 +73,11 @@ export default function ProyectoContent({ name, type, location, year, descriptio
             }}>
               {name}
             </h1>
+            {cliente && (
+              <div style={{ fontSize: "1rem", fontWeight: "500", color: "rgba(43,37,32,0.7)", marginTop: "10px" }}>
+                {cliente}
+              </div>
+            )}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "24px", paddingTop: "8px" }}>
             {description && (
